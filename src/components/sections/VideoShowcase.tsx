@@ -59,7 +59,7 @@ const VideoShowcase = () => {
 
 
   return (
-    <section id="video" className="relative py-24 bg-primary overflow-hidden">
+    <section id="video" className="relative bg-primary overflow-hidden">
       {/* Decorative brand shapes */}
       <Square className="absolute top-16 left-10 w-8 h-8 animate-float" color="turquoise" />
       <Semicircle className="absolute bottom-24 right-16 w-12 h-12 animate-float-delayed" color="coral" />

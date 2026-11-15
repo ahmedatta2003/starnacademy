@@ -7,3 +7,5 @@
 - [x] Move the academy tour and upcoming-course sections to the homepage opening sequence and add repeating gentle motion
 - [x] Replace stacked homepage promos with one readable, rotating feature carousel that advances every few seconds
 - [x] Put “نصنع عقول الغد” first in the opening carousel, followed by the intro video and “قريبًا”, with automatic rotation.
+- [x] Make all homepage carousel slides share a consistent desktop frame and prevent content cropping.
+- [x] Restyle the scientific articles as an academic editorial/blog layout.

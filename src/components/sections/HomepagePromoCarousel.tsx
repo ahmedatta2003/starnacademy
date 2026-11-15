@@ -45,10 +45,10 @@ const HomepagePromoCarousel = () => {
 
   return (
     <div
-      className="relative overflow-hidden"
+      className="homepage-promo-carousel relative overflow-hidden"
       aria-roledescription={t("عرض متتابع", "carousel")}
     >
-      <div key={activeSlide.id} className="promo-slide-enter" dir={language === "ar" ? "rtl" : "ltr"} aria-live="off">
+      <div key={activeSlide.id} className="homepage-promo-slide promo-slide-enter" dir={language === "ar" ? "rtl" : "ltr"} aria-live="off">
         {activeSlide.content}
       </div>
 

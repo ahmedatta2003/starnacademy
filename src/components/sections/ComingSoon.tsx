@@ -10,7 +10,7 @@ const ComingSoon = () => {
     <section
       id="coming-soon"
       aria-labelledby="coming-soon-title"
-      className="relative isolate overflow-hidden bg-foreground py-20 text-background md:py-28"
+      className="relative isolate overflow-hidden bg-foreground text-background"
     >
       <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden">
         <img

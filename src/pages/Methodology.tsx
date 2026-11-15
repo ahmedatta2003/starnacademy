@@ -242,10 +242,10 @@ const Methodology = () => {
               </div>
             </div>
 
-            <div className="grid items-start gap-6 md:grid-cols-2">
+            <div className="divide-y divide-border border-y border-border/70">
               {articles.map((a, i) => (
-                <Card key={a.title} className="group overflow-hidden border-border/70 bg-card shadow-sm transition-shadow duration-300 hover:shadow-lg">
-                  <div className="relative aspect-[4/3] overflow-hidden">
+                <article key={a.title} className="grid items-start gap-6 py-7 md:grid-cols-[minmax(240px,0.8fr)_minmax(0,1.2fr)] md:gap-9">
+                  <div className="group relative aspect-[4/3] overflow-hidden bg-muted">
                     <img
                       src={a.image}
                       alt={a.imageAlt}
@@ -254,18 +254,16 @@ const Methodology = () => {
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute right-4 top-4 rounded-sm bg-background/95 px-3 py-1.5 text-xs font-bold text-primary shadow-sm">
-                      {a.category}
-                    </span>
-                    <span className="absolute bottom-4 left-4 rounded-sm bg-background/95 px-3 py-1.5 text-xs font-semibold text-foreground shadow-sm">
-                      {String(i + 1).padStart(2, "0")} / {String(articles.length).padStart(2, "0")}
-                    </span>
                   </div>
-                  <CardHeader className="space-y-3 pb-4">
-                    <CardTitle className="text-xl leading-snug md:text-2xl">{a.title}</CardTitle>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{a.summary}</p>
-                  </CardHeader>
-                  <CardContent className="pt-0">
+                  <div className="min-w-0">
+                    <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+                      <span className="font-bold text-primary">{a.category}</span>
+                      <span aria-hidden="true" className="text-border">|</span>
+                      <span className="text-muted-foreground">{String(i + 1).padStart(2, "0")} · مقال علمي</span>
+                    </div>
+                    <h3 className="text-xl font-bold leading-snug text-foreground md:text-2xl">{a.title}</h3>
+                    <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">{a.summary}</p>
+                    <div className="mt-5 border-t border-border/70">
                     <Accordion type="multiple" className="border-t border-border/70">
                       {a.sections.map((s, j) => (
                         <AccordionItem key={s.heading} value={`a${i}-${j}`} className="border-b-border/70">
@@ -278,8 +276,9 @@ const Methodology = () => {
                         </AccordionItem>
                       ))}
                     </Accordion>
-                  </CardContent>
-                </Card>
+                    </div>
+                  </div>
+                </article>
               ))}
             </div>
           </section>

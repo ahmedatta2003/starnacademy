@@ -335,3 +335,24 @@ All colors MUST be HSL.
     to { opacity: 1; transform: none; }
   }
 }
+
+@media (min-width: 1024px) {
+  .homepage-promo-carousel {
+    height: clamp(640px, calc(100svh - 4.5rem), 820px);
+  }
+
+  .homepage-promo-slide,
+  .homepage-promo-slide > section {
+    height: 100%;
+  }
+
+  .homepage-promo-slide > section {
+    min-height: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .homepage-promo-slide > section > .container {
+    padding-block: 1.5rem;
+  }
+}
