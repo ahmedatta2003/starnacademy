@@ -9,3 +9,4 @@
 - [x] Put “نصنع عقول الغد” first in the opening carousel, followed by the intro video and “قريبًا”, with automatic rotation.
 - [x] Make all homepage carousel slides share a consistent desktop frame and prevent content cropping.
 - [x] Restyle the scientific articles as an academic editorial/blog layout.
+- [ ] Clean public-only template content: replace demo contact details, remove fabricated courses, trainers, dates, reviews, and student counts, repair course imagery, and apply confirmed EGP prices without changing the existing design or dashboards.
