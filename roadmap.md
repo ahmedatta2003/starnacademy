@@ -10,3 +10,4 @@
 - [x] Make all homepage carousel slides share a consistent desktop frame and prevent content cropping.
 - [x] Restyle the scientific articles as an academic editorial/blog layout.
 - [ ] Clean public-only template content: replace demo contact details, remove fabricated courses, trainers, dates, reviews, and student counts, repair course imagery, and apply confirmed EGP prices without changing the existing design or dashboards.
+- [ ] Make course and free-session booking requests notify the academy, add an admin requests screen with editable statuses and notes, and update the booking confirmation.
