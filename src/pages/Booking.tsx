@@ -11,6 +11,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { supabase } from '@/integrations/supabase/client';
 import bookingPattern from '@/assets/booking-pattern.png.asset.json';
+import { publicCourseTracks } from '@/data/courseTracks';
 
 const patternStyle: React.CSSProperties = {
   backgroundImage: `url(${bookingPattern.url})`,
@@ -60,16 +61,6 @@ const timeSlots = [
   'ظهري (12:00 - 3:00)',
   'عصري (3:00 - 6:00)',
   'مسائي (6:00 - 9:00)'
-];
-
-const courses = [
-  'أساسيات البرمجة للأطفال (6-8 سنوات)',
-  'Scratch للمبتدئين (8-10 سنوات)',
-  'Python للناشئين (10-12 سنة)',
-  'تطوير الألعاب (12-15 سنة)',
-  'تطوير الويب (13-16 سنة)',
-  'الذكاء الاصطناعي للشباب (14-18 سنة)',
-  'الروبوتات والأردوينو (10-16 سنة)'
 ];
 
 const Booking = () => {
@@ -330,9 +321,9 @@ const Booking = () => {
                           <SelectValue placeholder="اختر الدورة" />
                         </SelectTrigger>
                         <SelectContent>
-                          {courses.map((course) => (
-                            <SelectItem key={course} value={course}>
-                              {course}
+                          {publicCourseTracks.map((course) => (
+                            <SelectItem key={course.id} value={course.ar}>
+                              {course.ar}
                             </SelectItem>
                           ))}
                         </SelectContent>

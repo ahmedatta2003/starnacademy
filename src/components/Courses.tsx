@@ -2,12 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
-
-const items = [
-  { ar: "كورس العباقرة", en: "Genius Course", dAr: "شهران · برمجة متقدمة", dEn: "2 months · Advanced coding", tone: "bg-turquoise/10 border-turquoise/30" },
-  { ar: "كورس نجوم المستقبل", en: "Future Stars Course", dAr: "٤ شهور · بداية مثالية", dEn: "4 months · Perfect start", tone: "bg-purple/10 border-purple/30" },
-  { ar: "كورس الدبلومة", en: "Diploma Course", dAr: "٦ شهور · من الصفر للاحتراف", dEn: "6 months · Zero to pro", tone: "bg-coral/10 border-coral/30" },
-];
+import { publicCourseTracks } from "@/data/courseTracks";
 
 const Courses = () => {
   const { t } = useLanguage();
@@ -18,10 +13,15 @@ const Courses = () => {
           {t("دوراتنا التعليمية", "Our Courses")}
         </h2>
         <div className="grid md:grid-cols-3 gap-4 max-w-4xl mx-auto">
-          {items.map((c) => (
-            <div key={c.en} className={`rounded-2xl border p-6 ${c.tone}`}>
-              <h3 className="text-xl font-bold text-foreground">{t(c.ar, c.en)}</h3>
-              <p className="mt-2 text-muted-foreground">{t(c.dAr, c.dEn)}</p>
+          {publicCourseTracks.map((course) => (
+            <div key={course.id} className={`rounded-2xl border p-6 ${course.tone}`}>
+              <h3 className="text-xl font-bold text-foreground">{t(course.ar, course.en)}</h3>
+              <p className="mt-2 text-muted-foreground">
+                {t(
+                  `${course.durationAr} · ${course.detailAr}`,
+                  `${course.durationEn} · ${course.detailEn}`,
+                )}
+              </p>
             </div>
           ))}
         </div>

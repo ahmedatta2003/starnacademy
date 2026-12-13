@@ -9,5 +9,6 @@
 - [x] Put “نصنع عقول الغد” first in the opening carousel, followed by the intro video and “قريبًا”, with automatic rotation.
 - [x] Make all homepage carousel slides share a consistent desktop frame and prevent content cropping.
 - [x] Restyle the scientific articles as an academic editorial/blog layout.
-- [ ] Clean public-only template content: replace demo contact details, remove fabricated courses, trainers, dates, reviews, and student counts, repair course imagery, and apply confirmed EGP prices without changing the existing design or dashboards.
+- [x] Align `/courses` and the booking selector with the homepage tracks; remove unsupported catalog claims and correct FAQ durations, price wording, and WhatsApp link.
+- [ ] Clean remaining public-only details outside the catalog, and apply the confirmed EGP 800 price only after it is mapped to a named course.
 - [ ] Make course and free-session booking requests notify the academy, add an admin requests screen with editable statuses and notes, and update the booking confirmation.

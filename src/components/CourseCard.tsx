@@ -1,133 +1,42 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import {
-  Clock,
-  Users,
-  Star,
-  Calendar,
-  DollarSign,
-  Play,
-  BookOpen,
-  Award,
-  Check,
-  Loader2
-} from 'lucide-react';
+import { BookOpen, Clock } from 'lucide-react';
+import type { PublicCourseTrack } from '@/data/courseTracks';
 
 interface CourseCardProps {
-  course: {
-    id: string;
-    title: string;
-    description: string;
-    category: string;
-    age_group: string;
-    skill_level: string;
-    duration_weeks: number;
-    price: number;
-    currency: string;
-    thumbnail_url?: string;
-    instructor?: {
-      id: string;
-      full_name: string;
-      avatar_url?: string;
-      specialization?: string[];
-    };
-    current_students: number;
-    max_students: number;
-    rating?: number;
-    start_date?: string;
-    end_date?: string;
-    tags?: string[];
-    is_enrolled?: boolean;
-    enrollment_status?: string;
-    progress_percentage?: number;
-  };
-  onEnroll?: (courseId: string) => Promise<void>;
-  showEnrollButton?: boolean;
-  className?: string;
+  course: PublicCourseTrack;
+  viewMode: 'grid' | 'list';
 }
 
-const CourseCard: React.FC<CourseCardProps> = ({
-  course,
-  onEnroll,
-  showEnrollButton = true,
-  className
-}) => {
-  const [enrolling, setEnrolling] = useState(false);
+const CourseCard: React.FC<CourseCardProps> = ({ course, viewMode }) => (
+  <Card className={`hover:shadow-lg transition-all duration-300 ${viewMode === 'list' ? 'md:flex md:items-center' : ''}`}>
+    <CardHeader className={`flex flex-col gap-5 ${viewMode === 'list' ? 'md:w-full md:flex-row md:items-center md:justify-between' : ''}`}>
+      <div className="flex items-start gap-4">
+        <div className={`shrink-0 rounded-xl border p-3 ${course.tone}`}>
+          <BookOpen className="h-6 w-6 text-primary" aria-hidden="true" />
+        </div>
+        <div>
+          <CardTitle className="text-lg">{course.ar}</CardTitle>
+          <CardDescription className="mt-1">{course.detailAr}</CardDescription>
+        </div>
+      </div>
 
-  const getAgeGroupLabel = (ageGroup: string) => {
-    const ageMap: Record<string, string> = {
-      '6-8': '6-8 سنوات',
-      '9-11': '9-11 سنة',
-      '12-14': '12-14 سنة',
-      '15-18': '15-18 سنة'
-    };
-    return ageMap[ageGroup] || ageGroup;
-  };
+      <div className={`flex flex-col gap-3 ${viewMode === 'list' ? 'sm:flex-row sm:items-center' : ''}`}>
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Clock className="h-4 w-4" aria-hidden="true" />
+          <span>{course.durationAr}</span>
+        </div>
+        <Button asChild className="w-full sm:w-auto">
+          <Link to="/booking">احجز الآن</Link>
+        </Button>
+      </div>
+    </CardHeader>
+  </Card>
+);
 
-  const getCategoryLabel = (category: string) => {
-    const categoryMap: Record<string, string> = {
-      'programming_basics': 'أساسيات البرمجة',
-      'game_development': 'تطوير الألعاب',
-      'web_development': 'تطوير الويب',
-      'app_development': 'تطوير التطبيقات',
-      'robotics': 'الروبوتات',
-      'ai_ml': 'الذكاء الاصطناعي',
-      'creative_coding': 'البرمجة الإبداعية'
-    };
-    return categoryMap[category] || category;
-  };
-
-  const getSkillLevelLabel = (level: string) => {
-    const levelMap: Record<string, string> = {
-      'beginner': 'مبتدئ',
-      'intermediate': 'متوسط',
-      'advanced': 'متقدم',
-      'expert': 'خبير'
-    };
-    return levelMap[level] || level;
-  };
-
-  const getCategoryColor = (category: string) => {
-    const colorMap: Record<string, string> = {
-      'programming_basics': 'bg-blue-100 text-blue-800',
-      'game_development': 'bg-purple-100 text-purple-800',
-      'web_development': 'bg-green-100 text-green-800',
-      'app_development': 'bg-orange-100 text-orange-800',
-      'robotics': 'bg-red-100 text-red-800',
-      'ai_ml': 'bg-pink-100 text-pink-800',
-      'creative_coding': 'bg-yellow-100 text-yellow-800'
-    };
-    return colorMap[category] || 'bg-gray-100 text-gray-800';
-  };
-
-  const getSkillLevelColor = (level: string) => {
-    const colorMap: Record<string, string> = {
-      'beginner': 'bg-green-100 text-green-800',
-      'intermediate': 'bg-yellow-100 text-yellow-800',
-      'advanced': 'bg-orange-100 text-orange-800',
-      'expert': 'bg-red-100 text-red-800'
-    };
-    return colorMap[level] || 'bg-gray-100 text-gray-800';
-  };
-
-  const handleEnroll = async () => {
-    if (onEnroll) {
-      setEnrolling(true);
-      try {
-        await onEnroll(course.id);
-      } finally {
-        setEnrolling(false);
-      }
-    }
-  };
-
-  const enrollmentProgress = (course.current_students / course.max_students) * 100;
-
+export default CourseCard;
   return (
     <Card className={`hover:shadow-lg transition-all duration-300 ${className}`}>
       <CardHeader className="pb-3">
