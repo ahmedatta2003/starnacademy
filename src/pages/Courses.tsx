@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import CourseCard from '@/components/CourseCard';
 import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
   Search,
